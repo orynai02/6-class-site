@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 "Ә" Сынып Сайты</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Жалпы стильдер --- */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0; padding: 0;
+            background-image: url('https://i.ibb.co/N2wgmDB9/abstract-template-blue-background-white-squares-free-vector.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- Шапка --- */
+        header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .header-container { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        header h1 { margin: 0; font-size: 1.5em; color: #1a3a6e; }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+        nav li { margin-left: 20px; }
+        nav a { color: #1a3a6e; text-decoration: none; font-weight: bold; font-size: 0.9em; padding: 5px 0; transition: color 0.3s ease; cursor: pointer; }
+        nav a:hover { color: #3498db; }
+        #edit-mode-btn, #paste-list-btn {
+            background-color: #3498db; color: white; border: none;
+            border-radius: 5px; padding: 8px 12px; cursor: pointer;
+            font-weight: bold; margin-left: 10px; transition: background-color 0.3s;
+        }
+        #edit-mode-btn:hover { background-color: #2980b9; }
+        #paste-list-btn { background-color: #16a085; display: none; }
+        #edit-mode-btn.save-mode { background-color: #2ecc71; }
+        .edit-mode-active #paste-list-btn { display: block; }
+
+        /* --- Секциялар --- */
+        section { padding: 60px 20px; }
+        section h2 { text-align: center; font-size: 2.5em; color: #1a3a6e; margin-top: 0; margin-bottom: 40px; }
+        
+        /* --- Басты бет (Секция 1) --- */
+        #home .card { width: 100%; text-align: center; position: relative; }
+        #home p { font-size: 1.3em; color: #333; }
+        #home-class-photo {
+            width: 100%; max-width: 700px; border-radius: 10px;
+            border: 3px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .school-logo {
+            position: absolute; top: 25px; right: 25px;
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+
+        /* --- "Әдемі терезелер" (Карточкалар) --- */
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 88, 179, 0.1);
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 88, 179, 0.2); }
+        .editable[contenteditable="true"] {
+            outline: 2px dashed #3498db;
+            background-color: rgba(255, 255, 255, 0.9);
+            cursor: text;
+        }
+
+        /* --- Жетістіктер (Секция 2) --- */
+        #achievements ul { list-style-type: '🏆'; padding-left: 30px; }
+        #achievements li { font-size: 1.1em; padding-left: 10px; margin-bottom: 15px; }
+
+        /* --- Ай үздігі (Секция 3) --- */
+        .profile-card {
+            text-align: center; max-width: 350px; margin: 0 auto;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+        .profile-card img {
+            width: 150px; height: 150px; border-radius: 50%;
+            object-fit: cover; border: 5px solid #d4af37;
+        }
+        #best-student-upload-label {
+            position: absolute; top: 25px; left: 50%; transform: translateX(-50%);
+            width: 150px; height: 150px; border-radius: 50%;
+            background: rgba(0,0,0,0.5); color: white;
+            display: none; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 3em;
+        }
+        #best-student-photo-input { display: none; }
+        .edit-mode-active #best-student-upload-label { display: flex; }
+        .profile-card .award-title { font-size: 1.5em; font-weight: bold; color: #d4af37; margin: 15px 0 5px 0; }
+        .profile-card h3 { font-size: 2em; margin: 0 0 10px 0; color: #1a3a6e; }
+
+        /* --- Фотогалерея (Секция 4) --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+        .gallery-item { position: relative; }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .gallery-item img:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .gallery-upload-label {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 10px; background: rgba(0,0,0,0.5); color: white;
+            display: none; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 3em;
+        }
+        .gallery-upload-input { display: none; }
+        .edit-mode-active .gallery-upload-label { display: flex; }
+        
+        /* --- Жаңалықтар & Ата-ана (Секция 5, 6) --- */
+        .content-split { display: flex; gap: 30px; }
+        .content-split > div { flex: 1; }
+        
+        /* --- Мотивация (Секция 7) --- */
+        blockquote { font-size: 1.8em; font-style: italic; text-align: center; border-left: 5px solid #3498db; padding: 20px; margin: 0; }
+        blockquote cite { display: block; margin-top: 15px; font-size: 0.8em; font-style: normal; font-weight: bold; color: #555; }
+
+        /* --- Футер (Төменгі бөлік) --- */
+        footer { text-align: center; padding: 30px; background: rgba(0, 0, 0, 0.7); color: #ccc; margin-top: 40px; }
+        
+        /* --- Модальді терезелер (ЖАЛПЫ) --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 200; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background-color: #fff; color: #333; padding: 20px;
+            border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .modal-header h3 { margin: 0; color: #1a3a6e; }
+        .modal-close-btn { background-color: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        /* --- ЖАҢА СТИЛЬ: "Сынып тізімі" модальді терезесі --- */
+        #class-list-modal .modal-content {
+            width: 90%; max-width: 800px; /* Ені кішірейтілді */
+            height: 80vh;
+        }
+        /* Жаңа тізім стилі (Grid орнына) */
+        .student-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            overflow-y: auto;
+            height: 100%;
+        }
+        .student-list-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            position: relative; /* Сурет жүктеу үшін */
+            transition: background-color 0.2s;
+        }
+        .student-list-item:nth-child(odd) { background-color: #f9f9f9; }
+        .student-list-item:hover { background-color: #f0f7ff; }
+        
+        .student-list-item .avatar {
+            width: 50px; height: 50px;
+            font-size: 1.5em;
+            margin-right: 15px;
+            flex-shrink: 0; /* Кішіреймеу үшін */
+        }
+        .student-list-item h4 {
+            flex-grow: 1; /* Барлық бос орынды алу */
+            margin: 0;
+            font-size: 1.1em;
+        }
+        /* Тізімдегі сурет жүктеу батырмасы */
+        .student-list-item .avatar-upload-label {
+            width: 50px; height: 50px;
+            font-size: 1.5em;
+            top: 10px; left: 10px; /* Аватардың үстіне туралау */
+            transform: none;
+        }
+        .edit-mode-active .student-list-item .avatar-upload-label {
+            display: flex;
+        }
+        
+        /* --- "Тізімді енгізу" модальді терезесі --- */
+        #paste-list-modal .modal-content { width: 500px; }
+        .modal-form label { display: block; margin-top: 15px; font-weight: bold; }
+        .modal-form textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; height: 250px; }
+        .modal-form button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; font-size: 1.1em; }
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1 data-storage-id="class-title" class="editable">6 "Ә" Сыныбы</h1>
+            <div>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="#home">Басты бет</a></li>
+                        <li><a href="#achievements">Жетістіктер</a></li>
+                        <li><a id="open-class-modal-btn">Сынып тізімі</a></li> 
+                        <li><a href="#best-of-month">Ай үздігі</a></li>
+                        <li><a href="#gallery">Фотогалерея</a></li>
+                        <li><a href="#info">Ақпарат</a></li>
+                        <li><a href="#motivation">Мотивация</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div>
+                <button id="paste-list-btn">📋 Тізімді енгізу</button>
+                <button id="edit-mode-btn">✏️ Өңдеу</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <div class="container">
+                <div class="card">
+                    <img src="https://i.ibb.co/Ps1HsNtz/photo-2025-11-08-21-53-46.jpg" alt="Мектеп логотипі" class="school-logo">
+                    <h2 data-storage-id="home-title" class="editable">Біздің сыныпқа қош келдіңіздер!</h2>
+                    <img src="https://i.ibb.co/Hf1yDhJg/photo-2025-11-08-20-56-41.jpg" alt="Сынып суреті" id="home-class-photo">
+                    <p data-storage-id="home-subtitle" class="editable" style="margin-top: 20px;">
+                        Бұл №6 Жалпы білім беретін мектептің 6 "Ә" сыныбының ресми сайты. <br>
+                        Сынып жетекшісі: Қарақойлы Орынай Мұратқызы.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements">
+            <div class="container">
+                <h2>Оқушы Жетістіктері</h2>
+                <div class="card">
+                    <ul class="editable" data-storage-id="achievements-list">
+                        <li><strong>Абдулла Әмина</strong> - Абай оқулары, ІІ орын.</li>
+                        <li><strong>Азамат Ару</strong> - "Алтын сақа" зияткерлік сайысы, І орын.</li>
+                        <li><strong>Базарбай Мансұр</strong> - Математика пәндік олимпиадасы, ІІІ орын.</li>
+                        <li><strong>Сатыболды Айзере</strong> - Ағылшын тілі пәндік олимпиадасы, І орын.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="best-of-month">
+            <div class="container">
+                <h2>Ай үздігі</h2>
+                <div class="card profile-card">
+                    <label for="best-student-photo-input" id="best-student-upload-label">📷</label>
+                    <input type="file" id="best-student-photo-input" accept="image/*">
+                    <img src="https://via.placeholder.com/150/d4af37/FFFFFF?text=Фото" alt="Ай үздігі" id="best-student-img" data-storage-id="best-student-img">
+                    
+                    <div data-storage-id="best-student-award" class="award-title editable">🏆 ҚАРАША АЙЫНЫҢ ҮЗДІГІ 🏆</div>
+                    <h3 data-storage-id="best-student-name" class="editable">Сатыболды Айзере Азаматқызы</h3>
+                    <p data-storage-id="best-student-desc" class="editable">"Ағылшын тілі пәндік олимпиадасындағы І орын үшін!"</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2>Фотогалерея</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <label class="gallery-upload-label" for="gallery-input-1">📷</label>
+                        <input type="file" class="gallery-upload-input" id="gallery-input-1" data-img-id="gallery-img-1" accept="image/*">
+                        <img src="https://via.placeholder.com/300x200/357ABD/FFFFFF?text=Біздің+сынып" alt="Фото 1" id="gallery-img-1" data-storage-id="gallery-img-1">
+                    </div>
+                    <div class="gallery-item">
+                        <label class="gallery-upload-label" for="gallery-input-2">📷</label>
+                        <input type="file" class="gallery-upload-input" id="gallery-input-2" data-img-id="gallery-img-2" accept="image/*">
+                        <img src="https://via.placeholder.com/300x200/28a745/FFFFFF?text=Саяхат" alt="Фото 2" id="gallery-img-2" data-storage-id="gallery-img-2">
+                    </div>
+                    <div class="gallery-item">
+                        <label class="gallery-upload-label" for="gallery-input-3">📷</label>
+                        <input type="file" class="gallery-upload-input" id="gallery-input-3" data-img-id="gallery-img-3" accept="image/*">
+                        <img src="https://via.placeholder.com/300x200/f39c12/FFFFFF?text=Олимпиада" alt="Фото 3" id="gallery-img-3" data-storage-id="gallery-img-3">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="info">
+            <div class="container content-split">
+                <div class="card">
+                    <h2 style="text-align: left;" data-storage-id="news-title" class="editable">Жаңалықтар мен жоспарлар</h2>
+                    <div data-storage-id="news-content" class="editable">
+                        <ul>
+                            <li><strong>25 Қараша:</strong> "Менің болашақ мамандығым" атты сынып сағаты.</li>
+                            <li><strong>1 Желтоқсан:</strong> Ақтау қаласындағы Ботаникалық баққа саяхат.</li>
+                            <li><strong>10 Желтоқсан:</strong> Жаңа жылдық кешке дайындық басталады.</li>
+                            <li><strong>15 Желтоқсан:</strong> Мектепшілік "Не? Қайда? Қашан?" зияткерлік ойыны.</li>
+                            <li><strong>20 Желтоқсан:</strong> II-тоқсандық бақылау жұмыстары.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 style="text-align: left;" data-storage-id="parents-title" class="editable">Ата-ана бұрышы</h2>
+                    <div data-storage-id="parents-content" class="editable">
+                        <p>Құрметті ата-аналар! Кезекті ата-аналар жиналысы <strong>5 желтоқсан, сағат 18:00</strong>-де өтеді.</p>
+                        <p>Күн тәртібінде:
+                            <br>1. II тоқсан қорытындысы.
+                            <br>2. МББС (ПГК) дайындық.
+                            <br>3. Қысқы демалыс кезіндегі қауіпсіздік ережелері.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="motivation">
+            <div class="container">
+                <h2>Мотивация бұрышы</h2>
+                <div class="card">
+                    <blockquote data-storage-id="quote-text-1" class="editable">
+                        "Білім – иеліктердің ішіндегі ең кереметі. Барлығы оған ұмтылады, бірақ ол өзі келмейді."
+                    </blockquote>
+                    <cite data-storage-id="quote-author-1" class="editable">– Әбу-р-Райхан әл-Бируни</cite>
+                    <br><br><hr><br>
+                    <blockquote data-storage-id="quote-text-2" class="editable">
+                        "Адамның күні адаммен. Ақыл, қайрат, жүректі бірдей ұста."
+                    </blockquote>
+                    <cite data-storage-id="quote-author-2" class="editable">– Абай Құнанбайұлы</cite>
+                     <br><br><hr><br>
+                    <blockquote data-storage-id="quote-text-3" class="editable">
+                        "Білекті бірді жығады, білімді мыңды жығады."
+                    </blockquote>
+                    <cite data-storage-id="quote-author-3" class="editable">– Қазақ мақал-мәтелі</cite>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p data-storage-id="footer-school" class="editable">© 6 "Ә" Сыныбы, 2025 | №6 Жалпы білім беретін мектеп, Жаңаөзен қаласы</p>
+            <p data-storage-id="footer-teacher" class="editable">Сынып жетекшісі: Қарақойлы Орынай Мұратқызы</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="class-list-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Сынып оқушыларының тізімі</h3>
+                <button class="modal-close-btn" data-modal-id="class-list-modal">Жабу</button>
+            </div>
+            <ul class="student-list" id="student-list-ul">
+                </ul>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="paste-list-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Сынып тізімін енгізу</h3>
+                <button class="modal-close-btn" data-modal-id="paste-list-modal">Жабу</button>
+            </div>
+            <div class="modal-form">
+                <label for="paste-list-textarea">Тізімді қойыңыз (әр оқушы жаңа жолдан):</label>
+                <textarea id="paste-list-textarea"></textarea>
+                <button id="paste-list-confirm-btn">Жүктеу</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- ГЛОБАЛЬДІ АЙНЫМАЛЫЛАР ---
+            let isEditing = false;
+            const storageKey = 'classSiteData_v5_kz';
+            
+            // --- ЖАҢА ӘДЕПКІ ТІЗІМ (26 ОҚУШЫ) ---
+            const defaultStudentNames = [
+                "Абдулла Әмина Қайратқызы", "Азамат Ару Асхатқызы",
+                "Айытбай Назерке Әлібекқызы", "Алибай Равил Нұртайұлы",
+                "Алибек Санжар", "Базарбай Мансұр Маратұлы",
+                "Бердыбай Айназ Акзамкызы", "Дайрабай Гауһар",
+                "Даул Ұлжанат Нұрлыбекқызы", "Ерджанов Данияр Нурланович",
+                "Ерекбай Малика Еркінқызы", "Ержан Әли Жеңісұлы",
+                "Жалғасбай Айзере Айбекқызы", "Иляс Арайлым Пулатбекқызы",
+                "Каниева Инжу Утегеновна", "Көшербай Гүлден Қуанышқызы",
+                "Қуанышов Аль-Мансур", "Құралбек Жігер Жасұланұлы",
+                "Қыдырбай Абдрахман Берикұлы", "Мұрат Жаннұр Ерболқызы",
+                "Нұрниязқызы Дильназ", "Саилаубай Қуаныш Сауранұлы",
+                "Сатыболды Айзере Азаматқызы", "Серікқызы Фарида",
+                "Тастемирова Балауса Нуркатовна", "Ұзақбай Жақсылық Әділбекұлы"
+            ];
+
+            // --- ЭЛЕМЕНТТЕР ---
+            const editModeBtn = document.getElementById('edit-mode-btn');
+            const pasteListBtn = document.getElementById('paste-list-btn');
+            const pasteListModal = document.getElementById('paste-list-modal');
+            const classListModal = document.getElementById('class-list-modal');
+            const allEditableElements = document.querySelectorAll('.editable');
+            const studentListUl = document.getElementById('student-list-ul'); // Кесте енді 'UL'
+            
+            // --- 1. ПЛАВНАЯ ПРОКРУТКА (МЕНЮ) ---
+            document.querySelectorAll('#main-nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault(); 
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // --- 2. МОДАЛЬДІ ТЕРЕЗЕЛЕРДІ БАСҚАРУ ---
+            document.getElementById('open-class-modal-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                classListModal.style.display = 'flex';
+            });
+            
+            pasteListBtn.addEventListener('click', () => {
+                pasteListModal.style.display = 'flex';
+            });
+            
+            document.querySelectorAll('.modal-close-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const modalId = btn.dataset.modalId;
+                    document.getElementById(modalId).style.display = 'none';
+                });
+            });
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    e.target.style.display = 'none';
+                }
+            });
+
+            // --- 3. ЛОГИКА САҚТАУ/ЖҮКТЕУ (localStorage) ---
+            
+            function loadData() {
+                const data = JSON.parse(localStorage.getItem(storageKey)) || {};
+                
+                allEditableElements.forEach(el => {
+                    const id = el.dataset.storageId;
+                    if (data[id]) {
+                        el.innerHTML = data[id];
+                    }
+                });
+                
+                if (data['student-list']) {
+                    createStudentList(data['student-list']);
+                } else {
+                    const defaultStudents = defaultStudentNames.map(name => ({ name: name, avatar: '' }));
+                    createStudentList(defaultStudents);
+                }
+                
+                if (data['best-student-img']) {
+                    document.getElementById('best-student-img').src = data['best-student-img'];
+                }
+                
+                document.querySelectorAll('.gallery-item img').forEach(img => {
+                    const id = img.dataset.storageId;
+                    if (data[id]) {
+                        img.src = data[id];
+                    }
+                });
+            }
+
+            function saveData() {
+                const data = {};
+                
+                allEditableElements.forEach(el => {
+                    const id = el.dataset.storageId;
+                    data[id] = el.innerHTML;
+                });
+                
+                const students = [];
+                document.querySelectorAll('.student-list-item').forEach(item => {
+                    students.push({
+                        name: item.querySelector('h4').textContent,
+                        avatar: item.querySelector('.avatar').style.backgroundImage
+                    });
+                });
+                data['student-list'] = students; // 'student-grid' орнына
+
+                data['best-student-img'] = document.getElementById('best-student-img').src;
+                
+                document.querySelectorAll('.gallery-item img').forEach(img => {
+                    const id = img.dataset.storageId;
+                    data[id] = img.src;
+                });
+                
+                localStorage.setItem(storageKey, JSON.stringify(data));
+                alert('Сәтті сақталды!');
+            }
+
+            // --- 4. ЛОГИКА "ӨҢДЕУ РЕЖИМІ" ---
+            
+            editModeBtn.addEventListener('click', () => {
+                isEditing = !isEditing;
+                
+                if (isEditing) {
+                    editModeBtn.textContent = '💾 Сақтау';
+                    editModeBtn.classList.add('save-mode');
+                    pasteListBtn.style.display = 'inline-block';
+                    
+                    allEditableElements.forEach(el => {
+                        el.contentEditable = "true";
+                        el.classList.add('editable');
+                    });
+                    
+                    document.querySelectorAll('.student-list-item h4').forEach(el => {
+                         el.contentEditable = "true";
+                         el.classList.add('editable');
+                    });
+                    
+                    document.querySelectorAll('.avatar-upload-label, .gallery-upload-label, #best-student-upload-label').forEach(label => {
+                        label.style.display = 'flex';
+                    });
+                    document.body.classList.add('edit-mode-active');
+                    
+                } else {
+                    editModeBtn.textContent = '✏️ Өңдеу';
+                    editModeBtn.classList.remove('save-mode');
+                    pasteListBtn.style.display = 'none';
+                    
+                    allEditableElements.forEach(el => {
+                        el.contentEditable = "false";
+                        el.classList.remove('editable');
+                    });
+                    
+                     document.querySelectorAll('.student-list-item h4').forEach(el => {
+                         el.contentEditable = "false";
+                         el.classList.remove('editable');
+                    });
+                    
+                    document.querySelectorAll('.avatar-upload-label, .gallery-upload-label, #best-student-upload-label').forEach(label => {
+                        label.style.display = 'none';
+                    });
+                    document.body.classList.remove('edit-mode-active');
+                    
+                    saveData();
+                }
+            });
+
+            // --- 5. ОҚУШЫЛАР КЕСТЕСІ (Сынып тізімі) - ЖАҢАРТЫЛДЫ ---
+
+            function createStudentList(students) {
+                studentListUl.innerHTML = ''; 
+                const studentCount = students.length; 
+                
+                for (let i = 0; i < studentCount; i++) {
+                    const student = students[i];
+                    const name = student.name;
+                    const avatarImg = student.avatar || '';
+                    
+                    const li = document.createElement('li');
+                    li.className = 'student-list-item';
+                    li.dataset.studentIndex = i;
+                    
+                    const initials = name.split(' ').map(n => n[0]).join('').substring(0,2) || '?';
+                    
+                    li.innerHTML = `
+                        <label class="avatar-upload-label" for="student-input-${i}">📷</label>
+                        <input type="file" class="avatar-upload-input" id="student-input-${i}" data-student-index="${i}" accept="image/*">
+                        <div class="avatar" id="student-avatar-${i}" style="background-image: ${avatarImg || 'none'}">${avatarImg ? '' : initials}</div>
+                        <h4 data-storage-id="student-${i}" class="editable">${name}</h4>
+                    `;
+                    studentListUl.appendChild(li);
+                }
+                
+                // Оқушы аватарын жүктеу логикасы
+                document.querySelectorAll('.student-list-item .avatar-upload-input').forEach(input => {
+                    input.addEventListener('change', (e) => handlePhotoUpload(e, 'avatar'));
+                });
+            }
+
+            // --- 6. "ТІЗІМДІ ЕНГІЗУ" ЛОГИКАСЫ ---
+            
+            document.getElementById('paste-list-confirm-btn').addEventListener('click', () => {
+                const text = document.getElementById('paste-list-textarea').value;
+                const names = text.split('\n').filter(name => name.trim() !== '');
+
+                if (names.length === 0) {
+                    alert("Тізім бос. Әр атты жаңа жолдан енгізіңіз.");
+                    return;
+                }
+
+                const newStudentData = names.map((name, index) => ({
+                    name: name.trim(),
+                    avatar: ''
+                }));
+
+                createStudentList(newStudentData); 
+                
+                pasteListModal.style.display = 'none';
+                document.getElementById('paste-list-textarea').value = '';
+                
+                saveData(); // Өзгерісті бірден сақтаймыз
+            });
+            
+            // --- 7. ФОТО ЖҮКТЕУ ЛОГИКАСЫ ---
+            
+            function handlePhotoUpload(event, type) {
+                const file = event.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                
+                reader.onloadend = () => {
+                    const base64String = reader.result;
+                    
+                    if (type === 'avatar') {
+                        const studentIndex = event.target.dataset.studentIndex;
+                        const avatarElement = document.getElementById(`student-avatar-${studentIndex}`);
+                        avatarElement.style.backgroundImage = `url(${base64String})`;
+                        avatarElement.textContent = ''; 
+                    } 
+                    else if (type === 'bestStudent') {
+                        document.getElementById('best-student-img').src = base64String;
+                    } 
+                    else if (type === 'gallery') {
+                        const imgId = event.target.dataset.imgId;
+                        document.getElementById(imgId).src = base64String;
+                    }
+                };
+                
+                reader.readAsDataURL(file);
+            }
+
+            document.getElementById('best-student-photo-input').addEventListener('change', (e) => handlePhotoUpload(e, 'bestStudent'));
+            
+            document.querySelectorAll('.gallery-upload-input').forEach(input => {
+                input.addEventListener('change', (e) => handlePhotoUpload(e, 'gallery'));
+            });
+
+            // --- 8. БАСТАПҚЫ ЖҮКТЕУ ---
+            loadData();
+        });
+    </script>
+
+</body>
+</html>
